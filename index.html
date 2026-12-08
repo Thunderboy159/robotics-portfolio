@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shantanu Duryodhan | Mechanical Design & Robotics Engineer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js + GLTFLoader & OBJLoader for Native Fusion 360 .OBJ / .GLB / .GLTF CAD Assemblies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#090D16',
+            surface: '#111827',
+            elevated: '#161F33',
+            cyanAccent: '#38BDF8',
+            emeraldAccent: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090D16;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    /* Engineering CAD Blueprint Grid Background */
+    .cad-grid-bg {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+    }
+
+    .cad-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(13, 19, 32, 0.96) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cad-card:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 12px 32px -12px rgba(56, 189, 248, 0.16);
+    }
+
+    .arch-layer-active {
+      border-color: #38BDF8 !important;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.14) 0%, rgba(16, 185, 129, 0.08) 100%) !important;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090D16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+
+    /* Print Styling for Resume Modal */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #resume-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #printable-resume-sheet, #printable-resume-sheet * {
+        visibility: visible;
+      }
+      #printable-resume-sheet {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="cad-grid-bg font-sans antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+  <!-- ==================== 1. STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-sky-400/15 bg-[#090D16]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand + Open to Roles Pill -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="#" class="group flex items-center gap-2 font-mono text-base font-bold tracking-tight text-white sm:text-lg">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/40 bg-sky-400/10 text-sky-400 transition group-hover:bg-sky-400 group-hover:text-void">
+            SD
+          </span>
+          <span>Shantanu<span class="text-sky-400">.</span>Duryodhan</span>
+        </a>
+
+        <div class="hidden items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 xl:flex">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+          </span>
+          Open to Mechanical Design & Robotics R&D Roles
+        </div>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#about" class="transition hover:text-sky-400">About</a>
+        <a href="#architecture" class="transition hover:text-sky-400">Architecture</a>
+        <a href="#stack" class="transition hover:text-sky-400">Stack</a>
+        <a href="#projects" class="transition hover:text-sky-400">Projects</a>
+        <a href="#experience" class="transition hover:text-sky-400">Experience</a>
+        <a href="#contact" class="transition hover:text-sky-400">Contact</a>
+      </nav>
+
+      <!-- CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="openResumeModal()"
+          class="inline-flex items-center gap-2 rounded-lg border border-sky-400/40 bg-sky-400/15 px-3.5 py-2 font-mono text-xs font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-void sm:text-sm"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Download Resume</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle navigation menu"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 p-2 text-slate-300 hover:border-sky-400/50 hover:text-white md:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden border-t border-sky-400/15 bg-[#0B111E] px-4 py-4 md:hidden">
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        Open to Mechanical Design & Robotics R&D Roles
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-300">
+        <a href="#about" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-sky-400">About</a>
+        <a href="#architecture" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-sky-400">Architecture</a>
+        <a href="#stack" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-sky-400">Tech Stack</a>
+        <a href="#projects" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-sky-400">Projects</a>
+        <a href="#experience" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-sky-400">Experience</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-sky-400">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden border-b border-sky-400/10 pt-28 pb-14 md:pt-32 sm:pb-20 lg:pb-24">
+      <!-- Subtle Ambient Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Left Column: Positioning, CTAs, 4 Key Metric Cards -->
+          <div class="lg:col-span-7">
+            <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1 font-mono text-xs font-medium text-sky-300">
+              <span>// MECHATRONICS • CAD/FEA • AUTONOMOUS ROBOTICS</span>
+            </div>
+
+            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+              Shantanu Duryodhan
+              <span class="mt-2 block bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl lg:text-4xl">
+                Mechanical Design & Robotics Engineer
+              </span>
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Designing precision mechanisms, autonomous mobile robots, and full-stack mechatronic hardware — from <span class="font-medium text-white">SolidWorks CAD</span> and <span class="font-medium text-white">custom PCBs</span> to <span class="font-medium text-white">ROS 2 swarm autonomy</span>.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-7 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-void shadow-lg shadow-sky-400/20 transition hover:bg-sky-300"
+              >
+                <span>Explore Projects</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+
+              <a
+                href="#architecture"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-surface/90 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/50 hover:text-white"
+              >
+                <span>Mechatronics Architecture</span>
+              </a>
+
+              <button
+                onclick="openResumeModal()"
+                class="inline-flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-5 py-3 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+              >
+                <span>Download Resume</span>
+              </button>
+            </div>
+
+            <!-- 4 Key Metric Cards -->
+            <div class="mt-10 grid grid-cols-2 gap-3.5 sm:gap-4">
+              <div class="cad-card rounded-xl p-4">
+                <div class="font-mono text-xs uppercase tracking-wider text-emerald-400">Intellectual Property</div>
+                <div class="mt-1 text-lg font-bold text-white sm:text-xl">2 Granted Patents</div>
+                <div class="mt-0.5 font-mono text-xs text-slate-400">Design Nos. 428121-001 & 471656-001</div>
+              </div>
+
+              <div class="cad-card rounded-xl p-4">
+                <div class="font-mono text-xs uppercase tracking-wider text-sky-400">National Robotics</div>
+                <div class="mt-1 text-lg font-bold text-white sm:text-xl">AIR 5 / 449 Teams</div>
+                <div class="mt-0.5 font-mono text-xs text-slate-400">e-Yantra Holo-Battalions, IIT Bombay</div>
+              </div>
+
+              <div class="cad-card rounded-xl p-4">
+                <div class="font-mono text-xs uppercase tracking-wider text-sky-400">Design & Innovation</div>
+                <div class="mt-1 text-lg font-bold text-white sm:text-xl">AIR 6 & National 1st</div>
+                <div class="mt-0.5 font-mono text-xs text-slate-400">ABU Robocon 2025 & SAE BDC 2025</div>
+              </div>
+
+              <div class="cad-card rounded-xl p-4">
+                <div class="font-mono text-xs uppercase tracking-wider text-emerald-400">CAD & Robotics Rank</div>
+                <div class="mt-1 text-lg font-bold text-white sm:text-xl">CSWA Certified</div>
+                <div class="mt-0.5 font-mono text-xs text-slate-400">SolidWorks Associate • Robotex 2nd Rank</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D CAD Viewport -->
+          <div class="lg:col-span-5">
+            <!-- Fullscreen Backdrop Overlay -->
+            <div id="cad-fullscreen-backdrop" onclick="toggleCadFullscreen()" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-md"></div>
+
+            <div id="cad-viewport-card" class="cad-card flex flex-col overflow-hidden rounded-2xl border-sky-400/25 shadow-2xl">
+              <!-- Viewport Top Window Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-400/15 bg-[#0C1322] px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                  <span id="cad-viewport-filename" class="ml-1 font-mono text-xs text-slate-300">eyantra-bot.glb</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <!-- Mode Switcher: Live 3D Assembly vs .OBJ / .GLB Loader -->
+                  <div class="flex items-center gap-1 rounded-lg border border-slate-700/80 bg-void p-0.5 font-mono text-[11px]">
+                    <button
+                      id="btn-mode-procedural"
+                      onclick="switchCadMode('procedural')"
+                      class="rounded-md bg-sky-400/20 px-2.5 py-1 font-semibold text-sky-300 transition"
+                    >
+                      Live 3D CAD
+                    </button>
+                    <button
+                      id="btn-mode-glb"
+                      onclick="switchCadMode('glb')"
+                      class="rounded-md px-2.5 py-1 text-slate-400 transition hover:text-white"
+                    >
+                      .OBJ / .GLB Loader
+                    </button>
+                  </div>
+
+                  <!-- Expand / Fullscreen Toggle Button -->
+                  <button
+                    id="btn-cad-fullscreen"
+                    onclick="toggleCadFullscreen()"
+                    class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-void px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300 transition hover:border-sky-400/60 hover:text-sky-300"
+                    title="Expand 3D CAD Viewport to Fullscreen"
+                  >
+                    <svg id="icon-expand" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                    <span id="label-cad-fullscreen">Expand</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Assembly Selector Tabs -->
+              <div class="flex items-center justify-between border-b border-sky-400/10 bg-surface/80 px-3 py-2 font-mono text-xs">
+                <div class="flex flex-wrap gap-1.5">
+                  <button
+                    onclick="selectCadAssembly('eyantra')"
+                    id="cad-tab-eyantra"
+                    class="cad-tab rounded-md border border-sky-400/40 bg-sky-400/15 px-2.5 py-1 text-sky-300"
+                  >
+                    eyantra-bot.glb
+                  </button>
+                  <button
+                    onclick="selectCadAssembly('braille')"
+                    id="cad-tab-braille"
+                    class="cad-tab rounded-md border border-transparent px-2.5 py-1 text-slate-400 hover:text-white"
+                  >
+                    braille-drive.glb
+                  </button>
+                  <button
+                    onclick="selectCadAssembly('robocon')"
+                    id="cad-tab-robocon"
+                    class="cad-tab rounded-md border border-transparent px-2.5 py-1 text-slate-400 hover:text-white"
+                  >
+                    robocon-turret.glb
+                  </button>
+                </div>
+
+                <button
+                  onclick="toggleWireframe()"
+                  id="wireframe-toggle-btn"
+                  class="rounded border border-slate-700 px-2 py-1 text-[11px] text-slate-300 hover:border-sky-400/50 hover:text-sky-300"
+                  title="Toggle CAD Wireframe Overlay"
+                >
+                  Wireframe: OFF
+                </button>
+              </div>
+
+              <!-- 3D Viewport Canvas Container (Taller & Fullscreen-Ready) -->
+              <div id="cad-canvas-wrapper" class="relative h-[440px] w-full flex-1 bg-[#070B12] sm:h-[480px]">
+                <!-- Unified Three.js CAD Assembly Canvas (Renders Procedural CAD + Uploaded .OBJ/.GLB/.GLTF) -->
+                <div id="threejs-cad-container" class="h-full w-full min-h-[440px] cursor-grab active:cursor-grabbing"></div>
+
+                <!-- Ultra-Compact Fusion 360 Upload & Collapsible Tools Drawer (Shown in Custom CAD Mode) -->
+                <div id="custom-cad-toolbar" class="hidden absolute left-2.5 right-2.5 top-2.5 z-10 flex flex-col gap-1.5 rounded-lg border border-sky-400/25 bg-[#090D16]/85 px-2.5 py-1.5 backdrop-blur-md">
+                  <!-- Single Compact Primary Row -->
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <label class="shrink-0 cursor-pointer rounded bg-sky-400 px-2 py-0.5 font-mono text-[10px] font-bold text-void transition hover:bg-sky-300">
+                        Upload .OBJ / .GLB
+                        <input type="file" accept=".obj,.glb,.gltf" onchange="loadLocalCadFile(event)" class="hidden" />
+                      </label>
+                      <span id="custom-cad-status" class="truncate font-mono text-[10px] text-slate-300">
+                        Fusion Z-Up Auto-Fix Ready
+                      </span>
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-1.5 font-mono text-[10px]">
+                      <button onclick="fitModelView()" class="rounded border border-sky-400/40 bg-sky-500/10 px-2 py-0.5 text-sky-300 hover:bg-sky-500/20">
+                        Fit View
+                      </button>
+                      <button
+                        id="btn-toggle-cad-tools"
+                        onclick="toggleCadToolsDrawer()"
+                        class="rounded border border-slate-700 bg-surface px-2 py-0.5 text-slate-200 hover:border-sky-400 hover:text-sky-300"
+                      >
+                        Tools ▾
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Collapsible Secondary Controls Row -->
+                  <div id="cad-tools-drawer" class="hidden flex flex-wrap items-center gap-1.5 border-t border-slate-800/90 pt-1.5 font-mono text-[10px]">
+                    <button
+                      id="btn-fusion-zup"
+                      onclick="toggleFusionZUpFix()"
+                      class="rounded border border-emerald-400/50 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+                    >
+                      Fusion Z-Up: ON
+                    </button>
+                    <button
+                      id="btn-cad-clay"
+                      onclick="toggleCadClayMode()"
+                      class="rounded border border-sky-400/50 bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-300 transition hover:bg-sky-500/25"
+                    >
+                      CAD Clay: ON
+                    </button>
+                    <button
+                      id="btn-cad-edges"
+                      onclick="toggleCadEdgesMode()"
+                      class="rounded border border-sky-400/50 bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-300 transition hover:bg-sky-500/25"
+                    >
+                      CAD Edges: ON
+                    </button>
+                    <span class="mx-0.5 text-slate-600">|</span>
+                    <button onclick="rotateModelAxis('x', Math.PI / 2)" class="rounded border border-slate-700 bg-surface px-1.5 py-0.5 text-slate-200 hover:border-sky-400 hover:text-sky-300">
+                      X +90°
+                    </button>
+                    <button onclick="rotateModelAxis('y', Math.PI / 2)" class="rounded border border-slate-700 bg-surface px-1.5 py-0.5 text-slate-200 hover:border-sky-400 hover:text-sky-300">
+                      Y +90°
+                    </button>
+                    <button onclick="rotateModelAxis('z', Math.PI / 2)" class="rounded border border-slate-700 bg-surface px-1.5 py-0.5 text-slate-200 hover:border-sky-400 hover:text-sky-300">
+                      Z +90°
+                    </button>
+                    <button onclick="resetModelOrientation()" class="ml-auto rounded border border-amber-400/40 bg-amber-500/10 px-2 py-0.5 text-amber-300 hover:bg-amber-500/20">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Minimal 1-Line Translucent Bottom-Left HUD Pill -->
+                <div id="cad-hud-callout" class="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                  <div class="max-w-full truncate rounded-full border border-sky-400/25 bg-[#090D16]/80 px-3 py-1 font-mono text-[10px] text-slate-200 backdrop-blur-md">
+                    <span id="cad-callout-title" class="font-semibold text-sky-300">3-Wheel Holonomic Chassis (R = 80 mm)</span>
+                    <span class="mx-1.5 text-slate-500">•</span>
+                    <span id="cad-callout-spec" class="text-slate-300">120° Omni-Drive • 150 mm Z-Lift</span>
+                  </div>
+                  <div class="hidden shrink-0 rounded-full border border-slate-700/70 bg-[#090D16]/75 px-2.5 py-1 font-mono text-[10px] text-slate-400 backdrop-blur-md sm:block">
+                    Drag • Scroll
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Interactive Sub-Assembly Inspection Buttons -->
+              <div class="grid grid-cols-3 divide-x divide-sky-400/15 border-t border-sky-400/15 bg-[#0C1322] font-mono text-[11px]">
+                <button onclick="inspectSubPart(0)" class="px-2 py-2.5 text-center text-slate-300 transition hover:bg-sky-400/10 hover:text-sky-300">
+                  [01] Drivetrain
+                </button>
+                <button onclick="inspectSubPart(1)" class="px-2 py-2.5 text-center text-slate-300 transition hover:bg-sky-400/10 hover:text-sky-300">
+                  [02] Actuator / Axis
+                </button>
+                <button onclick="inspectSubPart(2)" class="px-2 py-2.5 text-center text-slate-300 transition hover:bg-sky-400/10 hover:text-sky-300">
+                  [03] PCB / Sensor
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT & ENGINEERING FOCUS ==================== -->
+    <section id="about" class="border-b border-sky-400/10 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-5">
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+              01 // Engineering Philosophy
+            </div>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Where precision CAD meets physical autonomy
+            </h2>
+            <div class="mt-5 flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-500/5 p-3.5 font-mono text-xs text-emerald-300">
+              <svg class="h-5 w-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>End-to-End Hardware Ownership: CAD → Static FEA → Custom PCB → Embedded C++ → ROS 2</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <p class="text-base leading-relaxed text-slate-300 sm:text-lg">
+              I am a <span class="font-semibold text-white">B.Tech & Diploma Mechatronics Engineer</span> (CSWA Certified) specializing in mechanical mechanism design, structural validation, and autonomous robotic systems. Rather than treating mechanical CAD, electronics, and control software as isolated silos, I architect machines from the ground up—taking concepts from parametric SolidWorks assemblies and static FEA stress checks through custom EasyEDA circuit boards and closed-loop ROS 2 deployment.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-slate-400">
+              Whether compressing a three-robot holonomic fleet into an 8 cm radial footprint for IIT Bombay's e-Yantra finals or engineering two granted-patent mechanisms—a low-backlash Braille embosser drive (<span class="text-slate-200">428121-001</span>) and a perimeter-driven gear bicycle (<span class="text-slate-200">471656-001</span>)—my focus is simple: <span class="text-slate-200">manufacturable, repeatable hardware that performs reliably outside simulation.</span>
+            </p>
+
+            <!-- Core Engineering Focus Pill Tags -->
+            <div class="mt-7">
+              <div class="mb-3 font-mono text-xs uppercase tracking-wider text-slate-400">Core Engineering Focus</div>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="rounded-lg border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-medium text-sky-300">
+                  Mechanical Design (GD&T / DFM)
+                </span>
+                <span class="rounded-lg border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-medium text-sky-300">
+                  Kinematic Mechanisms
+                </span>
+                <span class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-300">
+                  Autonomous Mobile Robots (AMRs)
+                </span>
+                <span class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-300">
+                  ROS 2 & Nav2
+                </span>
+                <span class="rounded-lg border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-medium text-sky-300">
+                  Custom PCB Design
+                </span>
+                <span class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-300">
+                  Structural FEA
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE 5-LAYER MECHATRONICS ARCHITECTURE ==================== -->
+    <section id="architecture" class="border-b border-sky-400/10 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+            02 // Systems Engineering
+          </div>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+            End-to-End Hardware & Autonomy Stack
+          </h2>
+          <p class="mt-3 text-sm text-slate-400 sm:text-base">
+            Select any layer below to inspect signal interfaces, design tolerances, and software-to-hardware handoffs across my robotic builds.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Interactive Stacked Layers (Left 7 Cols) -->
+          <div class="space-y-3 lg:col-span-7" id="architecture-layers-list">
+            <!-- Rendered dynamically via JS for crisp active state control -->
+          </div>
+
+          <!-- Active Layer Inspector Panel (Right 5 Cols) -->
+          <div class="lg:col-span-5">
+            <div id="architecture-inspector" class="cad-card sticky top-24 rounded-2xl p-6">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TECHNICAL STACK & CAPABILITIES GRID ==================== -->
+    <section id="stack" class="border-b border-sky-400/10 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+              03 // Tools & Engineering Matrix
+            </div>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Technical Stack & Capabilities
+            </h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="stack-filter-tabs">
+            <button onclick="filterStack('All')" data-cat="All" class="stack-tab rounded-lg border border-sky-400 bg-sky-400/20 px-3 py-1.5 font-mono text-xs font-semibold text-sky-300">
+              All
+            </button>
+            <button onclick="filterStack('Mechanical CAD & FEA')" data-cat="Mechanical CAD & FEA" class="stack-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-sky-400/40">
+              Mechanical CAD & FEA
+            </button>
+            <button onclick="filterStack('Robotics & Control')" data-cat="Robotics & Control" class="stack-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-sky-400/40">
+              Robotics & Control
+            </button>
+            <button onclick="filterStack('Embedded & PCB')" data-cat="Embedded & PCB" class="stack-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-sky-400/40">
+              Embedded & PCB
+            </button>
+            <button onclick="filterStack('Simulation & Software')" data-cat="Simulation & Software" class="stack-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-sky-400/40">
+              Simulation & Software
+            </button>
+          </div>
+        </div>
+
+        <!-- Capabilities Grid -->
+        <div id="stack-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FEATURED ENGINEERING PROJECTS ==================== -->
+    <section id="projects" class="border-b border-sky-400/10 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              04 // Proven Hardware & Autonomy Builds
+            </div>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Featured Engineering Projects
+            </h2>
+          </div>
+
+          <!-- Project Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="project-filter-tabs">
+            <button onclick="filterProjects('All')" data-pcat="All" class="proj-tab rounded-lg border border-emerald-400 bg-emerald-400/20 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300">
+              All Builds (5)
+            </button>
+            <button onclick="filterProjects('Mechanical & Patent')" data-pcat="Mechanical & Patent" class="proj-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-emerald-400/40">
+              Mechanical & Patent
+            </button>
+            <button onclick="filterProjects('Robotics & Swarm')" data-pcat="Robotics & Swarm" class="proj-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-emerald-400/40">
+              Robotics & Swarm
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Cards Container -->
+        <div id="projects-container" class="mt-8 space-y-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. EXPERIENCE & EDUCATION TIMELINE ==================== -->
+    <section id="experience" class="border-b border-sky-400/10 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+          05 // Field Exposure & Academic Foundation
+        </div>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+          Experience & Education Timeline
+        </h2>
+
+        <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <!-- Industrial Experience Column (7 Cols) -->
+          <div class="lg:col-span-7">
+            <h3 class="mb-6 flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-sky-300">
+              <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+              Industrial & Plant Experience
+            </h3>
+
+            <div class="relative space-y-6 border-l border-sky-400/25 pl-6">
+              <!-- Role 1 -->
+              <div class="cad-card relative rounded-xl p-5">
+                <span class="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-sky-400 bg-void"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold text-emerald-400">May 2026 – Dec 2026</span>
+                  <span class="rounded border border-slate-700 bg-void px-2.5 py-0.5 font-mono text-[11px] text-slate-300">High-Speed Robotics & Automation</span>
+                </div>
+                <h4 class="mt-2 text-lg font-bold text-white">Automation & Packaging Line Operations & Maintenance</h4>
+                <div class="text-sm font-medium text-sky-300">LOTTE India / Havmor</div>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  Executed hands-on mechanical/electrical troubleshooting and preventive maintenance support across industrial <span class="font-medium text-white">Omron SCARA</span>, <span class="font-medium text-white">Delta</span>, and <span class="font-medium text-white">ABB IRB</span> packaging robots on continuous high-speed production lines.
+                </p>
+              </div>
+
+              <!-- Role 2 -->
+              <div class="cad-card relative rounded-xl p-5">
+                <span class="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-sky-400 bg-void"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold text-sky-400">Feb 2026 – May 2026</span>
+                  <span class="rounded border border-slate-700 bg-void px-2.5 py-0.5 font-mono text-[11px] text-slate-300">12-Week Core Internship</span>
+                </div>
+                <h4 class="mt-2 text-lg font-bold text-white">Excavation Department Engineering Intern</h4>
+                <div class="text-sm font-medium text-sky-300">Western Coalfields Limited (WCL), Durgapur Opencast Mine</div>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  Analyzed Heavy Earth Moving Machinery (HEMM) mechanical drivetrains, hydraulic actuation circuits, structural wear components, and preventive maintenance workflows in large-scale mining operations.
+                </p>
+              </div>
+
+              <!-- Role 3 -->
+              <div class="cad-card relative rounded-xl p-5">
+                <span class="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-slate-500 bg-void"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold text-slate-400">2023</span>
+                  <span class="rounded border border-slate-700 bg-void px-2.5 py-0.5 font-mono text-[11px] text-slate-300">3-Month Industrial Training</span>
+                </div>
+                <h4 class="mt-2 text-lg font-bold text-white">Industrial Training Intern</h4>
+                <div class="text-sm font-medium text-sky-300">Haldiram Foods International Pvt. Ltd., Nagpur</div>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  Completed structured plant operations training covering automated food processing machinery, industrial safety protocols, and line quality control standards.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Credentials Column (5 Cols) -->
+          <div class="lg:col-span-5">
+            <h3 class="mb-6 flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              Education & Verified Credentials
+            </h3>
+
+            <div class="space-y-4">
+              <!-- B.Tech -->
+              <div class="cad-card rounded-xl p-5">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-sky-400/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-300">2023 – 2026</span>
+                  <span class="font-mono text-xs font-bold text-emerald-400">7.50 CGPA</span>
+                </div>
+                <h4 class="mt-2.5 text-base font-bold text-white">B.Tech in Mechatronics Engineering</h4>
+                <p class="mt-1 text-sm text-slate-400">Sanjivani College of Engineering (SCOE), Kopargaon, Maharashtra</p>
+              </div>
+
+              <!-- Diploma -->
+              <div class="cad-card rounded-xl p-5">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-sky-400/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-300">2020 – 2023</span>
+                  <span class="font-mono text-xs font-bold text-emerald-400">79.68%</span>
+                </div>
+                <h4 class="mt-2.5 text-base font-bold text-white">Diploma in Mechatronics Engineering</h4>
+                <p class="mt-1 text-sm text-slate-400">Government Polytechnic Nagpur, Nagpur, Maharashtra</p>
+              </div>
+
+              <!-- Credentials Box -->
+              <div class="cad-card rounded-xl border-emerald-400/30 p-5">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  Granted Patents & Certifications
+                </div>
+                <ul class="mt-3 space-y-3 text-sm text-slate-200">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                    <div>
+                      <span class="font-semibold text-white">Granted Indian Design Patent (No. 428121-001)</span>
+                      <span class="block font-mono text-xs text-slate-400">Precision Braille Printer with Threaded Motion Control</span>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                    <div>
+                      <span class="font-semibold text-white">Granted Indian Design Patent (No. 471656-001)</span>
+                      <span class="block font-mono text-xs text-slate-400">Gear-Driven Hub-Less Bicycle Innovation (SAE BDC 1st Prize)</span>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                    <div>
+                      <span class="font-semibold text-white">CSWA — Certified SolidWorks Design Associate</span>
+                      <span class="block font-mono text-xs text-slate-400">Robotex India 2nd Rank (Sumo Bot, MIT ADT Pune)</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT & DIRECT HIRE SECTION ==================== -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="cad-card overflow-hidden rounded-2xl border-sky-400/25">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Direct Contact Info -->
+            <div class="border-b border-sky-400/15 bg-[#0C1322] p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+              <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                Immediate Availability
+              </div>
+
+              <h2 class="mt-4 text-2xl font-bold text-white sm:text-3xl">
+                Let’s Build Real Hardware Together
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                Looking for a <span class="font-semibold text-white">Junior Mechanical Design Engineer</span> or <span class="font-semibold text-white">Robotics R&D Engineer</span> who can take assemblies from SolidWorks CAD and FEA straight to working prototypes? Reach out directly.
+              </p>
+
+              <div class="mt-7 space-y-4 font-mono text-xs">
+                <a href="tel:+917666371609" class="flex items-center gap-3 text-slate-300 transition hover:text-sky-300">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-400/10 text-sky-400">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">Phone / WhatsApp</div>
+                    <div class="font-semibold text-white">+91 7666371609</div>
+                  </div>
+                </a>
+
+                <a href="mailto:duryoshant@gmail.com" class="flex items-center gap-3 text-slate-300 transition hover:text-sky-300">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-400/10 text-sky-400">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">Direct Email</div>
+                    <div class="font-semibold text-white">duryoshant@gmail.com</div>
+                  </div>
+                </a>
+
+                <div class="flex items-center gap-3 text-slate-300">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-400/10 text-sky-400">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">Location & Mobility</div>
+                    <div class="font-semibold text-white">Maharashtra, India — Open to Pune, Bengaluru & Relocation</div>
+                  </div>
+                </div>
+
+                <a href="https://www.linkedin.com/in/shantanu-duryodhan" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 transition hover:text-sky-300">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-400/10 text-sky-400">
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">LinkedIn Profile</div>
+                    <div class="font-semibold text-white">linkedin.com/in/shantanu-duryodhan</div>
+                  </div>
+                </a>
+
+                <a href="https://github.com/Thunderboy159" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 transition hover:text-sky-300">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-400/10 text-sky-400">
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">GitHub Repositories</div>
+                    <div class="font-semibold text-white">github.com/Thunderboy159</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Interactive Quick-Message / Outreach Composer -->
+            <div class="p-6 sm:p-10 lg:col-span-7">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-white">Interactive Outreach & Interview Composer</h3>
+                  <p class="text-xs text-slate-400">Customize a role inquiry or copy a ready-to-send LinkedIn/Email note in one click.</p>
+                </div>
+                <span id="copy-feedback-toast" class="hidden rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 font-mono text-xs text-emerald-300">
+                  Copied to clipboard!
+                </span>
+              </div>
+
+              <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="block font-mono text-xs text-slate-400">Target Role / Focus</label>
+                  <select id="msg-role-select" onchange="updateComposedMessage()" class="mt-1.5 w-full rounded-lg border border-slate-700 bg-void px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none">
+                    <option value="Mechanical Design Engineer">Mechanical Design Engineer (SolidWorks/CAD)</option>
+                    <option value="Robotics R&D Engineer">Robotics R&D / Mechatronics Engineer</option>
+                    <option value="CAD Design Test / Interview">Schedule a CAD Design Test / Technical Interview</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-mono text-xs text-slate-400">Company / Team Name (Optional)</label>
+                  <input
+                    id="msg-company-input"
+                    type="text"
+                    oninput="updateComposedMessage()"
+                    placeholder="e.g., Unbox Robotics, Addverb, CynLr..."
+                    class="mt-1.5 w-full rounded-lg border border-slate-700 bg-void px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <label class="block font-mono text-xs text-slate-400">Generated Message Preview</label>
+                <textarea
+                  id="msg-preview-box"
+                  rows="5"
+                  class="mt-1.5 w-full rounded-xl border border-sky-400/25 bg-void/90 p-3.5 font-mono text-xs leading-relaxed text-slate-200 focus:border-sky-400 focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  onclick="copyComposedMessage()"
+                  class="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-4 py-2.5 text-xs font-bold text-void transition hover:bg-sky-300 sm:text-sm"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy Note</span>
+                </button>
+
+                <button
+                  onclick="sendViaMailto()"
+                  class="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 sm:text-sm"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>Open in Email Client</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-sky-400/10 bg-[#070A12] py-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
+      <div class="font-mono">
+        © 2026 <span class="text-slate-200">Shantanu Duryodhan</span> • +91 7666371609 • duryoshant@gmail.com
+      </div>
+      <div class="flex items-center gap-4 font-mono">
+        <span class="hidden text-slate-500 sm:inline">CSWA • Patents 428121-001 & 471656-001</span>
+        <button
+          onclick="openResumeModal()"
+          class="rounded-md border border-sky-400/35 bg-sky-400/10 px-3 py-1.5 font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-void"
+        >
+          Download Resume
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRINTABLE RESUME PREVIEW MODAL (EXACT SHANTANU_D.PDF) ==================== -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-sky-400/30 bg-surface shadow-2xl">
+      <!-- Modal Top Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 bg-[#0C1322] px-5 py-3.5">
+        <div class="font-mono text-xs font-semibold text-sky-300 sm:text-sm">
+          Shantanu_D.pdf — Printable Resume Preview
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-3.5 py-1.5 font-mono text-xs font-bold text-void transition hover:bg-emerald-300"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print / Save as PDF</span>
+          </button>
+          <button
+            onclick="closeResumeModal()"
+            class="rounded-lg border border-slate-600 px-3 py-1.5 font-mono text-xs text-slate-300 hover:bg-slate-800 hover:text-white"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Printable Resume Sheet Matching Shantanu_D.pdf -->
+      <div class="overflow-y-auto bg-slate-900/60 p-4 sm:p-8">
+        <div id="printable-resume-sheet" class="mx-auto max-w-3xl rounded-lg bg-white p-6 text-slate-900 shadow-lg sm:p-10">
+          <!-- Header -->
+          <div class="border-b-2 border-slate-900 pb-2.5 text-center sm:text-left">
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">Shantanu Duryodhan</h2>
+            <div class="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs font-medium text-slate-700 sm:justify-start">
+              <span>7666371609</span>
+              <span>|</span>
+              <span>duryoshant@gmail.com</span>
+              <span>|</span>
+              <span>linkedin.com/in/shantanu-duryodhan</span>
+            </div>
+          </div>
+
+          <!-- ABOUT -->
+          <div class="mt-3.5">
+            <h3 class="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-slate-900">ABOUT</h3>
+            <p class="mt-1.5 text-[11.5px] leading-relaxed text-slate-800">
+              Passionate about robotics, autonomous systems, and emerging technologies, with a strong interest in building intelligent robotic solutions. Enjoy working on hands-on projects that combine mechanical design, embedded systems, control, computer vision, and AI. Experienced in exploring technologies such as ROS 2, Python, C++, ESP32, OpenCV, and CAD, with a constant drive to learn and take on challenging engineering problems. Thrive in collaborative environments and am eager to contribute to innovative robotics and AI projects while continuously expanding my technical skills.
+            </p>
+          </div>
+
+          <!-- EDUCATION -->
+          <div class="mt-3.5">
+            <h3 class="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-slate-900">EDUCATION</h3>
+            <div class="mt-1.5 space-y-1.5 text-[11.5px] text-slate-800">
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>Sanjivani College Of Engineering</span>
+                  <span>Kopargaon, Maharashtra</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                  <span>Btech Mechatronics Engineering | CGPA: 7.5</span>
+                  <span>2023–2026</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>Government Polytechnic Nagpur</span>
+                  <span>Nagpur, Maharashtra</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                  <span>Diploma Mechatronics Engineering | Percentage: 79.68</span>
+                  <span>2020–2023</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>Sacred Heart Academy</span>
+                  <span>Nagpur, Maharashtra</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                  <span>Secondary School Certificate | Percentage: 80.80</span>
+                  <span>2016–2020</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPERIENCE -->
+          <div class="mt-3.5">
+            <h3 class="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-slate-900">EXPERIENCE</h3>
+            <div class="mt-1.5 space-y-2.5 text-[11.5px] leading-relaxed text-slate-800">
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>E-Yantra Robotics Challenge</span>
+                  <span>Aug 2025 – Mar 2026</span>
+                </div>
+                <ul class="mt-1 list-disc space-y-0.5 pl-4">
+                  <li>Secured All India Rank 5 out of 449 teams in the national-level Holo-Battalions theme organized by IIT Bombay.</li>
+                  <li>Architected a multi-robot ROS 2 framework to coordinate three 3-wheeled holonomic robots using inverse kinematics and PID closed-loop velocity control.</li>
+                  <li>Implemented swarm intelligence and collision avoidance algorithms for real-time path planning, dynamic obstacle avoidance, and cooperative navigation in an arena.</li>
+                  <li>Integrated visual tracking and low-latency MQTT pipelines using OpenCV and ArUco markers for sensor fusion and seamless ROS 2-to-ESP32 hardware communication.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>ROBOCON Team Sphinx — Design Lead (Aug 24 – July 2025)</span>
+                  <span>Aug 2024 – July 2025 | Kopargaon, Maharashtra</span>
+                </div>
+                <ul class="mt-1 list-disc space-y-0.5 pl-4">
+                  <li>Led the mechanical design and development of both competition robots, using Fusion 360 and SolidWorks, contributing to the team's All India Rank 6 finish at ABU Robocon International Competition.</li>
+                  <li>Led the design-stage engineering efforts, coordinating robot architecture, component integration, and iterative CAD development for competition requirements.</li>
+                  <li>Developed the embedded control system for one of the two competition robots using C++ and ESP32, integrating motors, sensors, and actuators.</li>
+                  <li>Led the integration of the robot's control interface, implementing PS4-based teleoperation for real-time operation.</li>
+                  <li>Directed the development of semi-autonomous capabilities, integrating encoder-based odometry and line sensors for path tracking and navigation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECTS -->
+          <div class="mt-3.5">
+            <h3 class="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-slate-900">PROJECTS</h3>
+            <div class="mt-1.5 space-y-2.5 text-[11.5px] leading-relaxed text-slate-800">
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>Holonomic Omni-directional Drive | Python, OpenCV, ESP32, ROS 2, Gazebo, MQTT</span>
+                  <span>Aug 2025 – Mar 2026</span>
+                </div>
+                <ul class="mt-0.5 list-disc space-y-0.5 pl-4">
+                  <li>Engineered 3-wheel holonomic control firmware on ESP32, implementing inverse kinematics matrices and PID closed-loop velocity control for smooth omnidirectional translation.</li>
+                  <li>Integrated visual tracking and sensor fusion using OpenCV and ArUco markers alongside encoder and IMU data to establish accurate odometry and feedback loops for autonomous movement.</li>
+                  <li>Implemented collision avoidance and swarm intelligence algorithms to enable cooperative multi-robot coordination, path planning, and real-time dynamic obstacle detection.</li>
+                  <li>Architected low-latency MQTT messaging pipelines to seamlessly bridge high-level ROS 2 navigation nodes with low-level embedded hardware drivers.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>ABU Robocon 2025 | C++, ESP32, PS4 Controller, Fusion 360, SolidWorks</span>
+                  <span>Aug 2024 – July 2025</span>
+                </div>
+                <ul class="mt-0.5 list-disc space-y-0.5 pl-4">
+                  <li>Designed both the Robots using SolidWorks and Fusion 360 in Stage 1, achieving All India Rank 6.</li>
+                  <li>Programmed 1 out of 2 competition robots for ABU Robocon in 2025.</li>
+                  <li>Integrated sensors, motors, and actuators to be successfully controlled via PS4 controller.</li>
+                  <li>Worked on the semi-autonomous robot in 2025, implementing path planning and odometry using Encoders, and Line Sensors.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>Hub-less Bicycle | SAE Bicycle Design Competition</span>
+                  <span>Dec 2024 – Aug 2025</span>
+                </div>
+                <ul class="mt-0.5 list-disc space-y-0.5 pl-4">
+                  <li>Led end-to-end design and structural modeling of a hubless bicycle for SAE BDC 2025, winning 1st Prize for Innovative Design at the national level.</li>
+                  <li>Engineered novel drive kinematics and rim-driven structural assemblies, securing a granted national design patent for gear-driven bicycle innovation.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-900">
+                  <span>Precision Braille Printer with AI Voice Control | Python, Whisper AI, GRBL, CNC</span>
+                  <span>Feb 2024 – Mar 2024</span>
+                </div>
+                <ul class="mt-0.5 list-disc space-y-0.5 pl-4">
+                  <li>Developed a low-cost, automated Braille printer prototype integrating speech-to-text processing via Whisper AI for hands-free, voice-controlled document generation.</li>
+                  <li>Designed custom threaded motion control mechanisms running GRBL firmware and G-code execution to ensure high-precision tactile character embossing while minimizing manufacturing complexity.</li>
+                  <li>Secured a Granted Design Patent (Patent No. 428121-001) for novel structural and motion control innovations.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- TECHNICAL SKILLS -->
+          <div class="mt-3.5">
+            <h3 class="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-slate-900">TECHNICAL SKILLS</h3>
+            <ul class="mt-1.5 list-disc space-y-0.5 pl-4 text-[11.5px] leading-relaxed text-slate-800">
+              <li><span class="font-bold text-slate-900">Languages:</span> C/C++; Python (OpenCV, NumPy, Pandas, Matplotlib); Embedded C; HTML/CSS (Beginner)</li>
+              <li><span class="font-bold text-slate-900">Robotics Stack:</span> Perception (OpenCV); Localization & Odometry (encoders, IMU, global odometry); Planning (path planning, forward & inverse kinematics); Control (PID, LQR); Simulation/Visualisation (Gazebo, RViz, URDF)</li>
+              <li><span class="font-bold text-slate-900">Frameworks & Middleware:</span> ROS / ROS 2 (Python & C++ Intermediate), Gazebo, RViz, URDF</li>
+              <li><span class="font-bold text-slate-900">Developer Tools:</span> Git/GitHub, Linux CLI, Microcontroller Programming, Visual Studio Code, mdBook</li>
+              <li><span class="font-bold text-slate-900">Microcontrollers:</span> ESP32/ESP8266, ATmega328P / ATmega2560, Raspberry Pi 5</li>
+              <li><span class="font-bold text-slate-900">Communication Protocols:</span> I2C, UART, SPI, CAN, RS485</li>
+            </ul>
+          </div>
+
+          <!-- ACHIEVEMENTS AND CERTIFICATES -->
+          <div class="mt-3.5">
+            <h3 class="border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-wider text-slate-900">ACHIEVEMENTS AND CERTIFICATES</h3>
+            <ul class="mt-1.5 list-disc space-y-0.5 pl-4 text-[11.5px] leading-relaxed text-slate-800">
+              <li>Design Patent - 428121-001 (Precision Braille Printer with Threaded Motion Control) (GRANTED).</li>
+              <li>Design Patent - 471656-001 (Gear-Driven Bicycle) (GRANTED).</li>
+              <li>CSWA - Certified SolidWorks Design Associate</li>
+              <li>E-Yantra Robotics Challenge Merit Certificate.</li>
+              <li>ABU Robocon Participation Certificate.</li>
+              <li>Awarded the National Level 1st Prize for Special Award for Innovative Design (BDC 2025).</li>
+              <li>Robotex India: Secured 2nd rank at Robotex India held at MIT ADT, Pune (Sumo Bot Category).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 4. INTERACTIVE 3D CAD VIEWPORT (THREE.JS + .OBJ/.GLB LOADER)
+    // ---------------------------------------------------------
+    let scene, camera, renderer, assemblyGroup, modelPivotGroup;
+    let isWireframe = false;
+    let currentAssemblyKey = 'eyantra';
+    let currentCadMode = 'procedural';
+    let fusionZUpEnabled = true;
+    let cadClayEnabled = true;
+    let cadEdgesEnabled = true;
+    let isCadFullscreen = false;
+    let isDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+    let targetRotation = { x: 0.32, y: 0.65 };
+    let cameraLookTarget = { x: 0, y: 0.0, z: 0 };
+    let zoomDistance = 5.6;
+    let lastLoadedFilename = '';
+    let lastLoadedMeshCount = 0;
+
+    const assemblySpecs = {
+      eyantra: {
+        filename: 'eyantra-bot.glb',
+        localPaths: ['./models/frostbite.glb', './models/frostbite.obj', './models/eyantra-bot.glb'],
+        title: '3-Wheel Holonomic Chassis (R = 80 mm)',
+        spec: '120° Omni-Drive • 150 mm Z-Lift • Custom EasyEDA PCB',
+        parts: [
+          { title: '[01] 120° Omni-Wheel Drivetrain', spec: '3x N20/BLDC Micro-Motors • Zero-Turn Holonomic Kinematics' },
+          { title: '[02] 15 cm Z-Axis Vertical Lift', spec: 'Lead-Screw & Guide Rod Actuator • Anti-Tip CG Envelope' },
+          { title: '[03] Custom EasyEDA Top-Deck PCB', spec: 'ESP32 + Dual H-Bridge + ArUco Fiducial Marker Plate' }
+        ]
+      },
+      braille: {
+        filename: 'braille-drive.glb',
+        localPaths: ['./models/braille-drive.glb', './models/braille-drive.obj'],
+        title: 'Patented Braille Embosser Drive (No. 428121-001)',
+        spec: 'Low-Backlash Threaded Axis • Constrained Guide Rails',
+        parts: [
+          { title: '[01] Stepper & Lead-Screw Drive', spec: 'Precision Pitch Threaded Shaft • Micro-Stepped Carriage' },
+          { title: '[02] Dual Constrained Guide Rails', spec: 'Isolates Axial Embossing Force from Drive Screw' },
+          { title: '[03] Solenoid Embossing Head', spec: 'Standard Braille Cell Dot Pitch • Voice-to-Text Triggered' }
+        ]
+      },
+      robocon: {
+        filename: 'robocon-turret.glb',
+        title: 'ABU Robocon 2025 Mecanum & Launcher Assembly',
+        localPaths: ['./models/robocon-turret.glb', './models/robocon-turret.obj'],
+        spec: '4-Wheel Mecanum Base • Dual-Flywheel Pitch Turret',
+        parts: [
+          { title: '[01] Heavy-Duty Mecanum Base', spec: '4x High-Torque Geared Motors • Extruded & Sheet-Metal Frame' },
+          { title: '[02] High-Impulse Ball Launcher', spec: 'Dual Flywheel + Variable Pitch Turret • FEA Validated Brackets' },
+          { title: '[03] YOLOv8 + Kalman Sensor Pod', spec: 'Vision Target Locking + IMU/Encoder Odometry Fusion' }
+        ]
+      }
+    };
+
+    function initThreeJsCad() {
+      const container = document.getElementById('threejs-cad-container');
+      if (!container || typeof THREE === 'undefined') return;
+      const w = container.clientWidth || container.parentElement?.clientWidth || 480;
+      const h = container.clientHeight || container.parentElement?.clientHeight || 360;
+
+      if (renderer && scene && camera && assemblyGroup && modelPivotGroup) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        return;
+      }
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, w / h, 0.01, 1000);
+      camera.position.set(0, 2.2, zoomDistance);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.92;
+
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Balanced SolidWorks-Style Studio CAD Lighting (No Blown-Out White Highlights)
+      const hemiLight = new THREE.HemisphereLight(0xcbd5e1, 0x0f172a, 0.55);
+      hemiLight.position.set(0, 10, 0);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+      keyLight.position.set(6, 9, 7);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.7);
+      rimLight.position.set(-7, 5, -6);
+      scene.add(rimLight);
+
+      const fillLight = new THREE.DirectionalLight(0x64748b, 0.35);
+      fillLight.position.set(-5, -3, 4);
+      scene.add(fillLight);
+
+      // Modest Studio PMREM Environment Texture (Preserves Contrast on Satin Metals)
+      try {
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        pmremGenerator.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x334155);
+        const envLight1 = new THREE.DirectionalLight(0xf8fafc, 1.1);
+        envLight1.position.set(6, 9, 7);
+        envScene.add(envLight1);
+        const envLight2 = new THREE.AmbientLight(0x64748b, 0.7);
+        envScene.add(envLight2);
+        const envRT = pmremGenerator.fromScene(envScene, 0.04);
+        scene.environment = envRT.texture;
+        pmremGenerator.dispose();
+      } catch (e) {
+        // Safe fallback if PMREM is unavailable
+      }
+
+      // Engineering Blueprint Grid Floor
+      const gridHelper = new THREE.GridHelper(10, 20, 0x38bdf8, 0x1e293b);
+      gridHelper.position.y = -1.2;
+      scene.add(gridHelper);
+      window.addEventListener('resize', resizeCadRenderer);
+
+      buildProceduralAssembly(currentAssemblyKey);
+      animateCad();
+    }
+
+    function resizeCadRenderer() {
+      const container = document.getElementById('threejs-cad-container');
+      if (!renderer || !camera || !container) return;
+      const w = container.clientWidth || container.parentElement?.clientWidth || 500;
+      const h = container.clientHeight || container.parentElement?.clientHeight || 440;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function toggleCadToolsDrawer() {
+      const drawer = document.getElementById('cad-tools-drawer');
+      const btn = document.getElementById('btn-toggle-cad-tools');
+      if (!drawer) return;
+      const isHidden = drawer.classList.toggle('hidden');
+      if (btn) btn.textContent = isHidden ? 'Tools ▾' : 'Tools ▴';
+    }
+
+    function toggleCadFullscreen() {
+      isCadFullscreen = !isCadFullscreen;
+      const card = document.getElementById('cad-viewport-card');
+      const backdrop = document.getElementById('cad-fullscreen-backdrop');
+      const wrapper = document.getElementById('cad-canvas-wrapper');
+      const label = document.getElementById('label-cad-fullscreen');
+
+      if (isCadFullscreen) {
+        if (backdrop) backdrop.classList.remove('hidden');
+        if (card) {
+          card.classList.add('fixed', 'inset-4', 'z-50');
+        }
+        if (wrapper) {
+          wrapper.classList.remove('h-[440px]', 'sm:h-[480px]');
+          wrapper.classList.add('h-full');
+        }
+        if (label) label.textContent = 'Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        if (backdrop) backdrop.classList.add('hidden');
+        if (card) {
+          card.classList.remove('fixed', 'inset-4', 'z-50');
+        }
+        if (wrapper) {
+          wrapper.classList.remove('h-full');
+          wrapper.classList.add('h-[440px]', 'sm:h-[480px]');
+        }
+        if (label) label.textContent = 'Expand';
+        document.body.style.overflow = '';
+      }
+
+      // Allow DOM layout to settle then resize Three.js renderer & camera aspect ratio
+      requestAnimationFrame(() => {
+        resizeCadRenderer();
+      });
+    }
+
+    function ensureCadInitialized() {
+      if (!modelPivotGroup || !scene || !renderer) {
+        initThreeJsCad();
+      }
+    }
+
+    function clearModelPivot() {
+      ensureCadInitialized();
+      if (!modelPivotGroup) return;
+      while (modelPivotGroup.children.length > 0) {
+        modelPivotGroup.remove(modelPivotGroup.children[0]);
+      }
+      modelPivotGroup.position.set(0, 0, 0);
+      modelPivotGroup.rotation.set(0, 0, 0);
+      modelPivotGroup.scale.set(1, 1, 1);
+    }
+
+    function buildProceduralAssembly(key) {
+      clearModelPivot();
+      if (!modelPivotGroup) return;
+
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.65, roughness: 0.3, wireframe: isWireframe });
+      const cyanMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.5, roughness: 0.25, wireframe: isWireframe });
+      const emeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.45, roughness: 0.3, wireframe: isWireframe });
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.2, wireframe: isWireframe });
+
+      if (key === 'eyantra') {
+        // 3-Wheel Holonomic Chassis + 15cm Z-Lift + Top PCB
+        const basePlate = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 0.12, 32), bodyMat);
+        basePlate.position.y = -0.65;
+        modelPivotGroup.add(basePlate);
+
+        for (let i = 0; i < 3; i++) {
+          const angle = (i * 2 * Math.PI) / 3;
+          const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.18, 24), cyanMat);
+          wheel.position.set(Math.cos(angle) * 1.25, -0.7, Math.sin(angle) * 1.25);
+          wheel.rotation.z = Math.PI / 2;
+          wheel.rotation.y = -angle;
+          modelPivotGroup.add(wheel);
+
+          const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.35, 16), steelMat);
+          pillar.position.set(Math.cos(angle) * 0.85, 0.02, Math.sin(angle) * 0.85);
+          modelPivotGroup.add(pillar);
+        }
+
+        const leadScrew = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.65, 20), emeraldMat);
+        leadScrew.position.y = 0.15;
+        modelPivotGroup.add(leadScrew);
+
+        const topPcb = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 1.4), emeraldMat);
+        topPcb.position.y = 0.72;
+        modelPivotGroup.add(topPcb);
+      } else if (key === 'braille') {
+        // Patented Braille Embosser Threaded Motion Drive
+        const frameBase = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.4), bodyMat);
+        frameBase.position.y = -0.85;
+        modelPivotGroup.add(frameBase);
+
+        [-0.45, 0.45].forEach(zPos => {
+          const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 16), steelMat);
+          rail.rotation.z = Math.PI / 2;
+          rail.position.set(0, -0.2, zPos);
+          modelPivotGroup.add(rail);
+        });
+
+        const driveScrew = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.4, 20), cyanMat);
+        driveScrew.rotation.z = Math.PI / 2;
+        driveScrew.position.set(0, -0.2, 0);
+        modelPivotGroup.add(driveScrew);
+
+        const carriage = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.55, 1.15), emeraldMat);
+        carriage.position.set(0.25, -0.15, 0);
+        modelPivotGroup.add(carriage);
+      } else {
+        // ABU Robocon Mecanum & Launcher Assembly
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.25, 1.8), bodyMat);
+        chassis.position.y = -0.65;
+        modelPivotGroup.add(chassis);
+
+        [[-0.95, -0.88], [0.95, -0.88], [-0.95, 0.88], [0.95, 0.88]].forEach(([x, z]) => {
+          const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 24), cyanMat);
+          wheel.rotation.x = Math.PI / 2;
+          wheel.position.set(x, -0.7, z);
+          modelPivotGroup.add(wheel);
+        });
+
+        const turretBase = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 0.35, 24), steelMat);
+        turretBase.position.y = -0.35;
+        modelPivotGroup.add(turretBase);
+
+        const launcherChute = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.35, 0.65), emeraldMat);
+        launcherChute.position.set(0.15, 0.25, 0);
+        launcherChute.rotation.z = 0.42;
+        modelPivotGroup.add(launcherChute);
+      }
+
+      const spec = assemblySpecs[key];
+      const titleEl = document.getElementById('cad-callout-title');
+      const specEl = document.getElementById('cad-callout-spec');
+      if (spec && titleEl && specEl) {
+        titleEl.textContent = spec.title;
+        specEl.textContent = spec.spec;
+      }
+      cameraLookTarget = { x: 0, y: -0.2, z: 0 };
+    }
+
+    function computeMeshOnlyBox(rootObj) {
+      rootObj.updateMatrixWorld(true);
+      const box = new THREE.Box3();
+      const meshBox = new THREE.Box3();
+      let hasMesh = false;
+
+      rootObj.traverse(child => {
+        if (child.isMesh && child.geometry) {
+          if (!child.geometry.boundingBox) {
+            child.geometry.computeBoundingBox();
+          }
+          if (child.geometry.boundingBox && !child.geometry.boundingBox.isEmpty()) {
+            meshBox.copy(child.geometry.boundingBox).applyMatrix4(child.matrixWorld);
+            if (
+              isFinite(meshBox.min.x) && isFinite(meshBox.min.y) && isFinite(meshBox.min.z) &&
+              isFinite(meshBox.max.x) && isFinite(meshBox.max.y) && isFinite(meshBox.max.z)
+            ) {
+              box.union(meshBox);
+              hasMesh = true;
+            }
+          }
+        }
+      });
+
+      return hasMesh ? box : null;
+    }
+
+    function updateCadClayButtonUI() {
+      const btn = document.getElementById('btn-cad-clay');
+      if (!btn) return;
+      btn.textContent = `CAD Clay: ${cadClayEnabled ? 'ON' : 'OFF'}`;
+      btn.className = cadClayEnabled
+        ? 'rounded border border-sky-400/50 bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-300 transition hover:bg-sky-500/25'
+        : 'rounded border border-slate-600 bg-surface px-2 py-0.5 font-semibold text-slate-300 transition hover:border-sky-400';
+    }
+
+    function updateCadEdgesButtonUI() {
+      const btn = document.getElementById('btn-cad-edges');
+      if (!btn) return;
+      btn.textContent = `CAD Edges: ${cadEdgesEnabled ? 'ON' : 'OFF'}`;
+      btn.className = cadEdgesEnabled
+        ? 'rounded border border-sky-400/50 bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-300 transition hover:bg-sky-500/25'
+        : 'rounded border border-slate-600 bg-surface px-2 py-0.5 font-semibold text-slate-300 transition hover:border-sky-400';
+    }
+
+    function updateCadEdgesOnModel(rootObj) {
+      if (!rootObj) return;
+      const MAX_TOTAL_EDGE_SEGMENTS = 120000;
+      let totalSegments = 0;
+
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: 0x0f172a,
+        transparent: true,
+        opacity: 0.45
+      });
+
+      rootObj.traverse(child => {
+        if (!child.isMesh || !child.geometry) return;
+
+        // Toggle existing edge overlay if already generated
+        const existingEdge = child.children.find(c => c.userData && c.userData.isCadEdge);
+        if (existingEdge) {
+          existingEdge.visible = cadEdgesEnabled;
+          return;
+        }
+
+        if (!cadEdgesEnabled) return;
+
+        // Skip ultra-high-poly outlier meshes or stop once safe 60 FPS segment cap is reached
+        const posAttr = child.geometry.attributes && child.geometry.attributes.position;
+        if (!posAttr || posAttr.count < 6 || posAttr.count > 60000) return;
+        if (totalSegments >= MAX_TOTAL_EDGE_SEGMENTS) return;
+
+        try {
+          const edgesGeom = new THREE.EdgesGeometry(child.geometry, 28);
+          const segCount = edgesGeom.attributes.position ? edgesGeom.attributes.position.count / 2 : 0;
+          if (segCount > 0 && totalSegments + segCount <= MAX_TOTAL_EDGE_SEGMENTS) {
+            const lineSegments = new THREE.LineSegments(edgesGeom, edgeMat);
+            lineSegments.userData.isCadEdge = true;
+            lineSegments.raycast = () => {};
+            child.add(lineSegments);
+            totalSegments += segCount;
+          } else {
+            edgesGeom.dispose();
+          }
+        } catch (e) {
+          // Skip malformed geometry
+        }
+      });
+    }
+
+    function applyStudioMaterialsToModel(rootObj) {
+      if (!rootObj) return;
+      rootObj.traverse(child => {
+        child.visible = true;
+        if (child.isMesh && child.geometry) {
+          child.visible = true;
+          child.frustumCulled = false;
+          if (!child.geometry.attributes.normal) {
+            child.geometry.computeVertexNormals();
+          }
+          // Cache original material on first load so CAD Clay can toggle back and forth
+          if (!child.userData.originalMaterial) {
+            child.userData.originalMaterial = child.material;
+          }
+
+          if (cadClayEnabled) {
+            // Realistic Satin Machined Aluminum / Titanium Grey (SolidWorks Shaded Look)
+            child.material = new THREE.MeshStandardMaterial({
+              color: 0x94a3b8,
+              metalness: 0.32,
+              roughness: 0.48,
+              flatShading: false,
+              envMapIntensity: 0.45,
+              side: THREE.DoubleSide,
+              transparent: false,
+              opacity: 1.0,
+              depthWrite: true,
+              wireframe: isWireframe
+            });
+          } else {
+            const orig = child.userData.originalMaterial;
+            if (!orig || (Array.isArray(orig) && orig.length === 0)) {
+              child.material = new THREE.MeshStandardMaterial({
+                color: 0x94a3b8,
+                metalness: 0.32,
+                roughness: 0.48,
+                flatShading: false,
+                envMapIntensity: 0.45,
+                side: THREE.DoubleSide,
+                transparent: false,
+                opacity: 1.0,
+                depthWrite: true,
+                wireframe: isWireframe
+              });
+            } else {
+              const mats = Array.isArray(orig) ? orig : [orig];
+              const sanitized = mats.map(m => {
+                if (!m) {
+                  return new THREE.MeshStandardMaterial({
+                    color: 0x94a3b8,
+                    metalness: 0.32,
+                    roughness: 0.48,
+                    flatShading: false,
+                    envMapIntensity: 0.45,
+                    side: THREE.DoubleSide,
+                    transparent: false,
+                    opacity: 1.0,
+                    depthWrite: true,
+                    wireframe: isWireframe
+                  });
+                }
+                m.visible = true;
+                m.transparent = false;
+                m.opacity = 1.0;
+                m.depthWrite = true;
+                m.side = THREE.DoubleSide;
+                m.wireframe = isWireframe;
+                if (typeof m.envMapIntensity === 'number') {
+                  m.envMapIntensity = 0.45;
+                }
+                if (m.color) {
+                  const lum = 0.299 * m.color.r + 0.587 * m.color.g + 0.114 * m.color.b;
+                  if (lum < 0.18) m.color.setHex(0x94a3b8);
+                }
+                if (typeof m.metalness === 'number' && m.metalness > 0.5) {
+                  m.metalness = 0.32;
+                  m.roughness = Math.max(m.roughness || 0.48, 0.48);
+                }
+                m.needsUpdate = true;
+                return m;
+              });
+              child.material = Array.isArray(orig) ? sanitized : sanitized[0];
+            }
+          }
+        }
+      });
+
+      updateCadEdgesOnModel(rootObj);
+    }
+
+    function normalizeAndFitLoadedModel(object3d, filename) {
+      ensureCadInitialized();
+      if (!object3d || !modelPivotGroup) return;
+      clearModelPivot();
+
+      // Default CAD Clay & CAD Edges to ON for SolidWorks "Shaded With Edges" look
+      cadClayEnabled = true;
+      cadEdgesEnabled = true;
+      updateCadClayButtonUI();
+      updateCadEdgesButtonUI();
+
+      // Strip non-mesh lights/cameras exported by OBJ-to-GLB converters that distort bounds
+      const toRemove = [];
+      let meshCount = 0;
+      object3d.traverse(child => {
+        child.visible = true;
+        if (child.isLight || child.isCamera) {
+          toRemove.push(child);
+        } else if (child.isMesh && child.geometry) {
+          meshCount++;
+          child.visible = true;
+          child.frustumCulled = false;
+        }
+      });
+      toRemove.forEach(n => n.parent && n.parent.remove(n));
+
+      applyStudioMaterialsToModel(object3d);
+
+      // Wrap model, compute finite mesh-only bounding box, center at origin, and scale max dimension to 2.4 units
+      const wrapper = new THREE.Group();
+      wrapper.add(object3d);
+      wrapper.updateMatrixWorld(true);
+
+      const box = computeMeshOnlyBox(wrapper);
+      if (box && !box.isEmpty()) {
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z);
+        const scaleFactor = (maxDim > 1e-6 && isFinite(maxDim)) ? (2.4 / maxDim) : 1;
+
+        object3d.position.sub(center);
+        wrapper.scale.setScalar(scaleFactor);
+      }
+
+      modelPivotGroup.add(wrapper);
+      lastLoadedFilename = filename;
+      lastLoadedMeshCount = meshCount;
+
+      // Apply Fusion 360 Z-Up -> Web Y-Up (-90 deg X) orientation fix if enabled
+      modelPivotGroup.rotation.set(fusionZUpEnabled ? -Math.PI / 2 : 0, 0, 0);
+
+      // Ground onto grid floor, center camera on exact vertical center, and update HUD
+      fitModelView();
+    }
+
+    function realignModelToGridFloor() {
+      if (!modelPivotGroup || modelPivotGroup.children.length === 0) return null;
+      modelPivotGroup.position.set(0, 0, 0);
+      modelPivotGroup.updateMatrixWorld(true);
+      const box = computeMeshOnlyBox(modelPivotGroup);
+      if (box && !box.isEmpty()) {
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        modelPivotGroup.position.x -= center.x;
+        modelPivotGroup.position.z -= center.z;
+        modelPivotGroup.position.y += (-1.2 - box.min.y);
+        // Aim camera at the model's exact vertical center so top & bottom are never clipped
+        const verticalCenter = -1.2 + (size.y * 0.5);
+        cameraLookTarget = { x: 0, y: verticalCenter, z: 0 };
+        return size;
+      }
+      cameraLookTarget = { x: 0, y: 0, z: 0 };
+      return null;
+    }
+
+    function fitModelView() {
+      ensureCadInitialized();
+      const size = realignModelToGridFloor();
+
+      if (camera) {
+        camera.near = 0.01;
+        camera.far = 1000;
+        camera.updateProjectionMatrix();
+      }
+      zoomDistance = 5.6;
+      targetRotation = { x: 0.28, y: 0.65 };
+
+      if (currentCadMode === 'glb' && lastLoadedFilename) {
+        const fnameEl = document.getElementById('cad-viewport-filename');
+        const titleEl = document.getElementById('cad-callout-title');
+        const specEl = document.getElementById('cad-callout-spec');
+        if (fnameEl) fnameEl.textContent = lastLoadedFilename;
+        if (titleEl) titleEl.textContent = `${lastLoadedFilename} (${lastLoadedMeshCount} meshes)`;
+        if (specEl) {
+          const dimsText = size
+            ? `${size.x.toFixed(1)}×${size.y.toFixed(1)}×${size.z.toFixed(1)} u`
+            : '2.4 u';
+          specEl.textContent = `${dimsText} • ${cadClayEnabled ? 'Satin CAD' : 'Original'} • ${cadEdgesEnabled ? 'Edges ON' : 'Edges OFF'}`;
+        }
+      }
+    }
+
+    function toggleCadClayMode() {
+      cadClayEnabled = !cadClayEnabled;
+      updateCadClayButtonUI();
+      if (modelPivotGroup && currentCadMode === 'glb') {
+        applyStudioMaterialsToModel(modelPivotGroup);
+        fitModelView();
+      }
+    }
+
+    function toggleCadEdgesMode() {
+      cadEdgesEnabled = !cadEdgesEnabled;
+      updateCadEdgesButtonUI();
+      if (modelPivotGroup && currentCadMode === 'glb') {
+        updateCadEdgesOnModel(modelPivotGroup);
+        fitModelView();
+      }
+    }
+
+    function switchCadMode(mode) {
+      ensureCadInitialized();
+      currentCadMode = mode;
+      const btnProc = document.getElementById('btn-mode-procedural');
+      const btnGlb = document.getElementById('btn-mode-glb');
+      const toolbar = document.getElementById('custom-cad-toolbar');
+
+      if (mode === 'glb') {
+        if (btnGlb) btnGlb.className = 'rounded-md bg-sky-400/20 px-2.5 py-1 font-semibold text-sky-300 transition';
+        if (btnProc) btnProc.className = 'rounded-md px-2.5 py-1 text-slate-400 transition hover:text-white';
+        if (toolbar) toolbar.classList.remove('hidden');
+        tryLoadHostedCadOrFallback(currentAssemblyKey);
+      } else {
+        if (btnProc) btnProc.className = 'rounded-md bg-sky-400/20 px-2.5 py-1 font-semibold text-sky-300 transition';
+        if (btnGlb) btnGlb.className = 'rounded-md px-2.5 py-1 text-slate-400 transition hover:text-white';
+        if (toolbar) toolbar.classList.add('hidden');
+        buildProceduralAssembly(currentAssemblyKey);
+      }
+    }
+
+    function selectCadAssembly(key) {
+      ensureCadInitialized();
+      currentAssemblyKey = key;
+
+      document.querySelectorAll('.cad-tab').forEach(btn => {
+        btn.className = 'cad-tab rounded-md border border-transparent px-2.5 py-1 text-slate-400 hover:text-white';
+      });
+      const activeTab = document.getElementById(`cad-tab-${key}`);
+      if (activeTab) {
+        activeTab.className = 'cad-tab rounded-md border border-sky-400/40 bg-sky-400/15 px-2.5 py-1 text-sky-300';
+      }
+
+      const fnameEl = document.getElementById('cad-viewport-filename');
+      if (fnameEl && assemblySpecs[key]) {
+        fnameEl.textContent = assemblySpecs[key].filename;
+      }
+
+      if (currentCadMode === 'glb') {
+        tryLoadHostedCadOrFallback(key);
+      } else {
+        buildProceduralAssembly(key);
+      }
+    }
+
+    function toggleWireframe() {
+      ensureCadInitialized();
+      isWireframe = !isWireframe;
+      const btn = document.getElementById('wireframe-toggle-btn');
+      if (btn) btn.textContent = `Wireframe: ${isWireframe ? 'ON' : 'OFF'}`;
+      if (modelPivotGroup) {
+        modelPivotGroup.traverse(child => {
+          if (child.isMesh && child.material) {
+            child.material.wireframe = isWireframe;
+          }
+        });
+      }
+    }
+
+    function toggleFusionZUpFix() {
+      fusionZUpEnabled = !fusionZUpEnabled;
+      const btn = document.getElementById('btn-fusion-zup');
+      if (btn) {
+        btn.textContent = `Fusion Z-Up Fix: ${fusionZUpEnabled ? 'ON' : 'OFF'}`;
+        btn.className = fusionZUpEnabled
+          ? 'rounded border border-emerald-400/50 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300 transition hover:bg-emerald-500/25'
+          : 'rounded border border-slate-600 bg-surface px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-300 transition hover:border-sky-400';
+      }
+      if (modelPivotGroup) {
+        modelPivotGroup.rotation.x = fusionZUpEnabled ? -Math.PI / 2 : 0;
+        realignModelToGridFloor();
+      }
+    }
+
+    function rotateModelAxis(axis, radians) {
+      ensureCadInitialized();
+      if (!modelPivotGroup) return;
+      modelPivotGroup.rotation[axis] += radians;
+      realignModelToGridFloor();
+    }
+
+    function resetModelOrientation() {
+      ensureCadInitialized();
+      if (!modelPivotGroup) return;
+      modelPivotGroup.rotation.set(fusionZUpEnabled ? -Math.PI / 2 : 0, 0, 0);
+      fitModelView();
+    }
+
+    function inspectSubPart(index) {
+      const spec = assemblySpecs[currentAssemblyKey];
+      if (!spec || !spec.parts[index]) return;
+      const titleEl = document.getElementById('cad-callout-title');
+      const specEl = document.getElementById('cad-callout-spec');
+      if (titleEl) titleEl.textContent = spec.parts[index].title;
+      if (specEl) specEl.textContent = spec.parts[index].spec;
+      targetRotation.y += 0.65;
+    }
+
+    function loadLocalCadFile(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      ensureCadInitialized();
+
+      const statusEl = document.getElementById('custom-cad-status');
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (statusEl) statusEl.textContent = `Reading ${file.name}...`;
+
+      const reader = new FileReader();
+      reader.onerror = () => {
+        if (statusEl) statusEl.textContent = `Failed to read ${file.name}`;
+      };
+
+      if (ext === 'obj') {
+        if (typeof THREE.OBJLoader === 'undefined') {
+          if (statusEl) statusEl.textContent = 'OBJLoader failed to load from CDN';
+          return;
+        }
+        reader.onload = e => {
+          try {
+            const objText = e.target.result;
+            const obj = new THREE.OBJLoader().parse(objText);
+            normalizeAndFitLoadedModel(obj, file.name);
+            if (statusEl) statusEl.textContent = `Loaded ${file.name} (.OBJ)`;
+          } catch (err) {
+            if (statusEl) statusEl.textContent = `Parse error in ${file.name}`;
+          }
+          input.value = '';
+        };
+        reader.readAsText(file);
+      } else if (ext === 'glb' || ext === 'gltf') {
+        if (typeof THREE.GLTFLoader === 'undefined') {
+          if (statusEl) statusEl.textContent = 'GLTFLoader failed to load from CDN';
+          return;
+        }
+        reader.onload = e => {
+          try {
+            new THREE.GLTFLoader().parse(
+              e.target.result,
+              '',
+              gltf => {
+                const loadedScene = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+                if (!loadedScene) {
+                  if (statusEl) statusEl.textContent = `No 3D scene found in ${file.name}`;
+                  return;
+                }
+                normalizeAndFitLoadedModel(loadedScene, file.name);
+                if (statusEl) statusEl.textContent = `Loaded ${file.name} (.GLB)`;
+              },
+              () => {
+                if (statusEl) statusEl.textContent = `Error parsing ${file.name}`;
+              }
+            );
+          } catch (err) {
+            if (statusEl) statusEl.textContent = `Parse error in ${file.name}`;
+          }
+          input.value = '';
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        if (statusEl) statusEl.textContent = 'Unsupported format — use .OBJ, .GLB, or .GLTF';
+        input.value = '';
+      }
+    }
+
+    function tryLoadHostedCadOrFallback(key) {
+      const spec = assemblySpecs[key];
+      const statusEl = document.getElementById('custom-cad-status');
+      // Only fetch relative ./models/* URLs over HTTP/HTTPS (skip in blob: / srcdoc previews)
+      const isHttpHosted = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      if (!isHttpHosted || !spec || !spec.localPaths) {
+        buildProceduralAssembly(key);
+        if (statusEl) statusEl.textContent = 'Select a local .OBJ / .GLB file to inspect';
+        return;
+      }
+
+      let idx = 0;
+      const attemptNext = () => {
+        if (idx >= spec.localPaths.length) {
+          buildProceduralAssembly(key);
+          if (statusEl) statusEl.textContent = 'Select a local .OBJ / .GLB file to inspect';
+          return;
+        }
+        const url = spec.localPaths[idx++];
+        const ext = url.split('.').pop().toLowerCase();
+
+        try {
+          if (ext === 'glb' && typeof THREE.GLTFLoader !== 'undefined') {
+            new THREE.GLTFLoader().load(
+              url,
+              gltf => {
+                const loadedScene = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+                if (loadedScene) normalizeAndFitLoadedModel(loadedScene, url.split('/').pop());
+                else attemptNext();
+              },
+              undefined,
+              () => attemptNext()
+            );
+          } else if (ext === 'obj' && typeof THREE.OBJLoader !== 'undefined') {
+            new THREE.OBJLoader().load(
+              url,
+              obj => normalizeAndFitLoadedModel(obj, url.split('/').pop()),
+              undefined,
+              () => attemptNext()
+            );
+          } else {
+            attemptNext();
+          }
+        } catch (err) {
+          attemptNext();
+        }
+      };
+
+      attemptNext();
+    }
+
+    function animateCad() {
+      requestAnimationFrame(animateCad);
+      if (!renderer || !scene || !camera || !assemblyGroup) return;
+      if (!isDragging) {
+        targetRotation.y += 0.003;
+      }
+      assemblyGroup.rotation.x += (targetRotation.x - assemblyGroup.rotation.x) * 0.08;
+      assemblyGroup.rotation.y += (targetRotation.y - assemblyGroup.rotation.y) * 0.08;
+      camera.position.z += (zoomDistance - camera.position.z) * 0.1;
+      camera.lookAt(cameraLookTarget.x, cameraLookTarget.y, cameraLookTarget.z);
+      renderer.render(scene, camera);
+    }
+
+    // ---------------------------------------------------------
+    // 1. 5-LAYER MECHATRONICS ARCHITECTURE DATA & RENDERER
+    // ---------------------------------------------------------
+    const architectureLayers = [
+      {
+        id: 'L5',
+        badge: 'LAYER 05 • AUTONOMY & SWARM',
+        title: 'ROS 2 Navigation, Swarm Coordination & AI Voice',
+        summary: 'Multi-robot collision avoidance, Nav2 path planning, and Whisper AI speech-to-Braille translation.',
+        interfaces: ['ROS 2 Humble Topics / Services', 'Dynamic Obstacle Avoidance', 'Whisper Speech-to-Text Pipeline'],
+        details: 'High-level planning layer coordinating three holonomic mobile robots in real time (e-Yantra AIR 5) and converting natural speech into tactile G-code embossing commands.'
+      },
+      {
+        id: 'L4',
+        badge: 'LAYER 04 • PERCEPTION & FUSION',
+        title: 'OpenCV ArUco Tracking, YOLOv8 & Kalman Odometry',
+        summary: 'Overhead fiducial localization fused with wheel encoders and IMU feedback.',
+        interfaces: ['OpenCV + ArUco Pose Estimation', 'Kalman Filter Sensor Fusion', 'Closed-Loop PID & LQR Controllers'],
+        details: 'Combines external camera vision with onboard quadrature encoders and IMU readings to eliminate wheel slip drift during high-speed omnidirectional maneuvers.'
+      },
+      {
+        id: 'L3',
+        badge: 'LAYER 03 • MIDDLEWARE & TELEMETRY',
+        title: 'Low-Latency MQTT, CAN, UART & PS4 Teleoperation',
+        summary: 'Deterministic packet bridge connecting Linux ROS 2 nodes to microcontroller drivers.',
+        interfaces: ['MQTT Broker Pipeline', 'CAN / RS485 / SPI / I2C', 'Low-Latency PS4 Controller Interface'],
+        details: 'Ensures sub-20ms command-to-actuation latency between ROS 2 velocity commands and ESP32 motor controllers.'
+      },
+      {
+        id: 'L2',
+        badge: 'LAYER 02 • EMBEDDED & CUSTOM PCB',
+        title: 'ESP32 / STM32 Firmware & EasyEDA Power/Signal Boards',
+        summary: 'Custom compact PCBs eliminating wire harnesses inside tight 8 cm chassis envelopes.',
+        interfaces: ['ESP32 / ATmega2560 / Raspberry Pi 5', 'Custom 2-Layer EasyEDA PCBs', 'GRBL Motion Control Firmware'],
+        details: 'Engineered custom power distribution and H-bridge driver boards for multi-robot fleets and CNC/GRBL stepper drives.'
+      },
+      {
+        id: 'L1',
+        badge: 'LAYER 01 • MECHANICAL & STRUCTURAL CAD',
+        title: 'SolidWorks / Fusion 360 Mechanisms, GD&T & Static FEA',
+        summary: 'Kinematics, tolerance stack-ups, DFM/DFA, and structural validation for 3D printing & CNC.',
+        interfaces: ['CSWA Certified Parametric CAD', 'Static von Mises FEA', '2 Granted Design Patents'],
+        details: 'Physical foundation spanning holonomic omni-drives, 15 cm Z-axis vertical lifts, constrained Braille lead-screw axes (428121-001), and perimeter-driven hubless wheel assemblies (471656-001).'
+      }
+    ];
+
+    let activeArchIndex = 0;
+
+    function renderArchitecture() {
+      const listEl = document.getElementById('architecture-layers-list');
+      const inspEl = document.getElementById('architecture-inspector');
+      if (!listEl || !inspEl) return;
+
+      listEl.innerHTML = architectureLayers.map((layer, idx) => `
+        <button
+          onclick="selectArchLayer(${idx})"
+          class="cad-card w-full rounded-xl p-4 text-left transition ${idx === activeArchIndex ? 'arch-layer-active' : ''}"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-bold tracking-wider ${idx === activeArchIndex ? 'text-sky-300' : 'text-slate-400'}">${layer.badge}</span>
+            <span class="font-mono text-xs text-emerald-400">${idx === activeArchIndex ? 'ACTIVE' : 'INSPECT →'}</span>
+          </div>
+          <div class="mt-1.5 text-base font-bold text-white">${layer.title}</div>
+          <div class="mt-1 text-xs text-slate-400">${layer.summary}</div>
+        </button>
+      `).join('');
+
+      const active = architectureLayers[activeArchIndex];
+      inspEl.innerHTML = `
+        <div class="font-mono text-xs font-bold uppercase tracking-wider text-sky-400">${active.badge}</div>
+        <h3 class="mt-2 text-xl font-bold text-white">${active.title}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">${active.details}</p>
+        <div class="mt-5 border-t border-slate-700/80 pt-4">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Key Interfaces & Protocols</div>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            ${active.interfaces.map(item => `<span class="rounded-md border border-sky-400/25 bg-void px-2.5 py-1 font-mono text-xs text-slate-200">${item}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectArchLayer(idx) {
+      activeArchIndex = idx;
+      renderArchitecture();
+    }
+
+    // ---------------------------------------------------------
+    // 2. TECHNICAL STACK & CAPABILITIES FILTER
+    // ---------------------------------------------------------
+    const stackItems = [
+      { category: 'Mechanical CAD & FEA', title: 'SolidWorks & Fusion 360', badge: 'CSWA Certified', desc: 'Parametric part/assembly modeling, sheet metal, surfacing, kinematic motion studies, and production 2D drawings.' },
+      { category: 'Mechanical CAD & FEA', title: 'GD&T, DFM / DFA & FEA', badge: 'Structural', desc: 'Tolerance stack-up analysis, static von Mises stress/displacement simulation, and design for 3D printing & CNC.' },
+      { category: 'Robotics & Control', title: 'ROS 2 Humble & Nav2', badge: 'Autonomy', desc: 'Multi-robot coordination, URDF modeling, TF2 trees, dynamic collision avoidance, and swarm path planning.' },
+      { category: 'Robotics & Control', title: 'Kinematics, PID & LQR', badge: 'Control', desc: 'Forward/inverse kinematics for 3-wheel holonomic & mecanum drives, closed-loop velocity PID, and Kalman sensor fusion.' },
+      { category: 'Embedded & PCB', title: 'ESP32, STM32 & Raspberry Pi 5', badge: 'Firmware', desc: 'Real-time C/C++ motor control, quadrature encoder interrupts, GRBL G-code execution, and PS4 teleoperation.' },
+      { category: 'Embedded & PCB', title: 'EasyEDA Custom PCBs & Buses', badge: 'Hardware', desc: 'Schematic capture, 2-layer PCB routing, and industrial protocols including CAN, RS485, SPI, I2C, UART, and MQTT.' },
+      { category: 'Simulation & Software', title: 'Gazebo, RViz & OpenCV', badge: 'Perception', desc: 'URDF physics simulation, ArUco fiducial pose tracking, YOLOv8 target detection, and Python/C++ pipelines.' }
+    ];
+
+    function filterStack(category) {
+      document.querySelectorAll('.stack-tab').forEach(btn => {
+        const isMatch = btn.getAttribute('data-cat') === category;
+        btn.className = isMatch
+          ? 'stack-tab rounded-lg border border-sky-400 bg-sky-400/20 px-3 py-1.5 font-mono text-xs font-semibold text-sky-300'
+          : 'stack-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-sky-400/40';
+      });
+
+      const filtered = category === 'All' ? stackItems : stackItems.filter(s => s.category === category);
+      const gridEl = document.getElementById('stack-grid');
+      if (!gridEl) return;
+
+      gridEl.innerHTML = filtered.map(item => `
+        <div class="cad-card rounded-xl p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] text-sky-400">${item.category}</span>
+            <span class="rounded border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">${item.badge}</span>
+          </div>
+          <h3 class="mt-2 text-base font-bold text-white">${item.title}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 3. FEATURED ENGINEERING PROJECTS FILTER
+    // ---------------------------------------------------------
+    const projectsData = [
+      {
+        category: 'Robotics & Swarm',
+        badge: 'IIT BOMBAY • AIR 5 / 449 TEAMS',
+        period: 'Aug 2025 – Mar 2026',
+        title: 'Autonomous Holonomic Swarm Fleet (e-Yantra Holo-Battalions)',
+        summary: 'Sole mechanical & PCB designer plus swarm lead for three compact 3-wheel holonomic robots constrained within an 8 cm radial footprint with a 15 cm vertical Z-axis lift.',
+        metrics: ['AIR 5 National Finals', 'R = 80 mm Envelope', '150 mm Z-Lift + Custom PCB'],
+        tags: ['SolidWorks', 'ROS 2', 'ESP32', 'OpenCV / ArUco', 'MQTT', 'EasyEDA']
+      },
+      {
+        category: 'Mechanical & Patent',
+        badge: 'GRANTED PATENT • NO. 428121-001',
+        period: 'Feb 2024 – Mar 2024',
+        title: 'Precision Braille Printer with AI Voice Control',
+        summary: 'Engineered a low-backlash threaded linear motion axis with constrained guide rails running GRBL firmware and Whisper AI voice-to-text document embossing.',
+        metrics: ['Granted Design Patent', 'GRBL G-Code Drive', 'Whisper AI Voice Input'],
+        tags: ['CAD / DFM', 'GRBL', 'Python', 'Whisper AI', 'CNC / 3D Print']
+      },
+      {
+        category: 'Mechanical & Patent',
+        badge: 'GRANTED PATENT • NO. 471656-001 • SAE 1ST PRIZE',
+        period: 'Dec 2024 – Aug 2025',
+        title: 'Gear-Driven Hub-Less Bicycle Structural Design (SAE BDC 2025)',
+        summary: 'Led end-to-end structural CAD modeling, perimeter-bearing drive kinematics, and static FEA validation—winning National 1st Prize for Innovative Design and a granted patent.',
+        metrics: ['National 1st Prize', 'Patent 471656-001', 'Static FEA Validated'],
+        tags: ['SolidWorks', 'Static FEA', 'Drive Kinematics', 'Structural Design']
+      },
+      {
+        category: 'Robotics & Swarm',
+        badge: 'ABU ROBOCON 2025 • AIR 6',
+        period: 'Aug 2024 – Jul 2025',
+        title: 'ABU Robocon 2025 Dual-Robot Architecture & Turret Launcher',
+        summary: 'Design Lead for both competition robots in SolidWorks/Fusion 360 and embedded C++/ESP32 programmer integrating encoder/line-sensor odometry and PS4 teleoperation.',
+        metrics: ['AIR 6 Design Stage', 'Dual-Robot CAD Lead', 'ESP32 + Sensor Odometry'],
+        tags: ['Fusion 360', 'SolidWorks', 'C++', 'ESP32', 'Odometry']
+      },
+      {
+        category: 'Robotics & Swarm',
+        badge: 'ROBOTEX INDIA • 2ND RANK',
+        period: 'MIT ADT, Pune',
+        title: 'Autonomous Combat Sumo Robot (Robotex India)',
+        summary: 'Designed high-traction low-CG chassis geometry, wedge profile, and high-current motor control loop securing 2nd place nationally in the Sumo Bot category.',
+        metrics: ['National 2nd Rank', 'Low-CG Chassis', 'High-Torque Drive'],
+        tags: ['Mechatronics', 'Embedded C', 'Motor Control', 'CAD']
+      }
+    ];
+
+    function filterProjects(category) {
+      document.querySelectorAll('.proj-tab').forEach(btn => {
+        const isMatch = btn.getAttribute('data-pcat') === category;
+        btn.className = isMatch
+          ? 'proj-tab rounded-lg border border-emerald-400 bg-emerald-400/20 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300'
+          : 'proj-tab rounded-lg border border-slate-700 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-300 hover:border-emerald-400/40';
+      });
+
+      const filtered = category === 'All' ? projectsData : projectsData.filter(p => p.category === category);
+      const container = document.getElementById('projects-container');
+      if (!container) return;
+
+      container.innerHTML = filtered.map(proj => `
+        <article class="cad-card rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-md border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">${proj.badge}</span>
+            <span class="font-mono text-xs text-slate-400">${proj.period}</span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-white sm:text-2xl">${proj.title}</h3>
+          <p class="mt-2.5 max-w-4xl text-sm leading-relaxed text-slate-300">${proj.summary}</p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            ${proj.metrics.map(m => `<span class="rounded-lg border border-sky-400/30 bg-sky-400/10 px-3 py-1 font-mono text-xs font-semibold text-sky-300">${m}</span>`).join('')}
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 border-t border-slate-800 pt-4">
+            ${proj.tags.map(t => `<span class="rounded bg-void px-2.5 py-1 font-mono text-[11px] text-slate-400">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. CONTACT OUTREACH COMPOSER & CLIPBOARD HELPER
+    // ---------------------------------------------------------
+    function updateComposedMessage() {
+      const role = document.getElementById('msg-role-select').value;
+      const company = document.getElementById('msg-company-input').value.trim();
+      const targetStr = company ? ` at ${company}` : '';
+
+      const message = `Hi Shantanu,\n\nWe reviewed your Mechanical Design & Robotics portfolio (CSWA, Granted Patents 428121-001 & 471656-001, e-Yantra IIT Bombay AIR 5) and would like to connect regarding a ${role} opportunity${targetStr}.\n\nPlease share your availability this week for a brief technical discussion.`;
+      document.getElementById('msg-preview-box').value = message;
+    }
+
+    function copyComposedMessage() {
+      const textarea = document.getElementById('msg-preview-box');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-feedback-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      } catch (err) {
+        // Fallback selection stays highlighted
+      }
+    }
+
+    function sendViaMailto() {
+      const role = encodeURIComponent(document.getElementById('msg-role-select').value);
+      const body = encodeURIComponent(document.getElementById('msg-preview-box').value);
+      window.location.href = `mailto:duryoshant@gmail.com?subject=${role}%20-%20Shantanu%20Duryodhan&body=${body}`;
+    }
+
+    // ---------------------------------------------------------
+    // 6. MODAL & MOBILE MENU CONTROLS
+    // ---------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Initialize Everything on Window Load
+    function bootstrapPortfolio() {
+      renderArchitecture();
+      filterStack('All');
+      filterProjects('All');
+      updateComposedMessage();
+      initThreeJsCad();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootstrapPortfolio);
+    } else {
+      bootstrapPortfolio();
+    }
+  </script>
+</body>
+</html>
